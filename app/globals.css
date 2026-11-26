@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-navy: #18364f;
+  --color-brand: #33ccff;
+  --color-brand-dark: #1b9ccc;
+  --color-mist: #f7f7f7;
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
+  --font-sign: var(--font-script);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+section[id],
+footer[id] {
+  scroll-margin-top: 4.5rem;
+}
+body {
+  background: #fff;
+  color: #555;
+  font-family: var(--font-body), Arial, sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.7;
+  overflow-x: clip;
+}
+
+/* Pill button with an arrow that nudges on hover */
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  padding: 0.7rem 1.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-brand);
+  font-weight: 700;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.25s, box-shadow 0.25s, background-color 0.25s, color 0.25s;
+  & svg {
+    transition: translate 0.25s;
+  }
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px -10px rgb(0 0 0 / 0.45);
+  }
+  &:hover svg {
+    translate: 5px 0;
+  }
+}
+
+@utility field {
+  width: 100%;
+  border: 1px solid #ddd;
+  background: #fff;
+  color: #333;
+  padding: 0.65rem 0.9rem;
+  font-size: 0.8rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  &:focus {
+    border-color: var(--color-brand);
+    box-shadow: 0 0 0 3px rgb(51 204 255 / 0.3);
+  }
+}
+
+/* Native popovers used as modals */
+.modal {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(46rem, calc(100% - 2rem));
+  height: fit-content;
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  border: 0;
+  background: #fff;
+}
+.modal:popover-open {
+  animation: rise 0.4s ease both;
+}
+.modal::backdrop {
+  background: rgb(10 25 40 / 0.8);
+}
+
+/* Map */
+.map-tiles {
+  filter: grayscale(0.85) brightness(1.03);
+}
+.map-pin {
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--color-brand);
+  color: #fff;
+  box-shadow: 0 0 0 0 rgb(51 204 255 / 0.7);
+  animation: ripple 2s infinite;
+}
+
+/* Scroll reveal (content stays visible when scripts are off) */
+@media (scripting: enabled) {
+  .reveal {
+    opacity: 0;
+    translate: 0 40px;
+    transition: opacity 0.8s ease, translate 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .reveal[data-from="left"] { translate: -50px 0; }
+  .reveal[data-from="right"] { translate: 50px 0; }
+  .reveal.is-visible { opacity: 1; translate: 0 0; }
+}
+
+@keyframes spin-wheel { to { transform: rotate(360deg); } }
+@keyframes bob { 50% { transform: translateY(-5px); } }
+@keyframes road { to { stroke-dashoffset: -120; } }
+@keyframes drift { to { transform: translateX(-1200px); } }
+@keyframes wave { to { transform: translateX(-240px); } }
+@keyframes float { 50% { transform: translateY(-8px); } }
+@keyframes rise { from { opacity: 0; transform: translateY(30px); } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes zoom { from { scale: 1.12; } to { scale: 1; } }
+@keyframes fill { from { scale: 0 1; } }
+@keyframes ripple { 70% { box-shadow: 0 0 0 18px rgb(51 204 255 / 0); } 100% { box-shadow: 0 0 0 0 rgb(51 204 255 / 0); } }
+
+.wheel { animation: spin-wheel 0.8s linear infinite; transform-box: fill-box; transform-origin: center; }
+.bob { animation: bob 0.9s ease-in-out infinite; }
+.road { stroke-dasharray: 60 60; animation: road 0.5s linear infinite; }
+.drift-slow { animation: drift 60s linear infinite; }
+.drift-mid { animation: drift 24s linear infinite; }
+.wave { animation: wave 5s linear infinite; }
+.float { animation: float 3s ease-in-out infinite; }
+.rise { animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.marquee { animation: marquee 30s linear infinite; }
+.marquee:hover { animation-play-state: paused; }
+.zoom { animation: zoom 8s ease-out both; }
+.fill { transform-origin: left; animation: fill 6.5s linear both; }
+.pulse-ring { animation: ripple 2s infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal { opacity: 1; translate: 0 0; }
+}
